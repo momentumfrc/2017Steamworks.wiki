@@ -8,3 +8,12 @@ Driving large numbers of pixels will require the Arduino to be smarter than just
 Two obvious choices that come out of this are:
 1. Have the Arduino do all the work and the RoboRIO simply picks from a preset collection of patterns.
 1. Have the Arduino provide some acceleration abilities, like step and repeat.  This keeps the main pattern generation on the RoboRIO where it is easier to edit, but reduces the total data sent between the two processors.
+
+## Step and Repeat Protocol
+The Step and Repeat Protocol requires the use of data packets sent between the RoboRIO and Arduino.  These packets must have the following characteristics:
+* Smaller than 32 bytes per packet in order to meet the Wire library writeBulk restriction.
+* A reserved byte sequence that re-synchronize the byte stream.
+
+### Packet Structure
+|| Command byte || Data bytes ||
+| 0xff | 0xff,0xff, 0xff, 0xff, 0xff, 0xff, 0xff |
