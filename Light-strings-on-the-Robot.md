@@ -15,5 +15,9 @@ The Step and Repeat Protocol requires the use of data packets sent between the R
 * A reserved byte sequence that re-synchronize the byte stream.
 
 ### Packet Structure
-|| Command byte || Data bytes ||
-| 0xff | 0xff,0xff, 0xff, 0xff, 0xff, 0xff, 0xff |
+* **Command byte | Data bytes | Description**
+* 0x00 | 8 bytes of 0xff | Resync frame.  Send before each frame of animation.
+* 0x01 | <empty> | Display frame on NeoPixels.
+* 0x02 | Pixel address ; RGB value | Set single pixel color at pixel address.
+* 0x03 | Start address ; RGB value ; Length | Set "Length" pixels starting at "Start address".
+* 0x04 | Start address ; RGB value ; Length ; Stride | Set "Length" pixels starting at "Start address", repeat pattern every "Stride" pixels.
