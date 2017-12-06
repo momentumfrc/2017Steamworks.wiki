@@ -33,7 +33,7 @@ The payload consists of a series of bytes that specify a paint/display command a
 Here are some example packets.  These can be written from the RoboRIO using writeBulk().
 
 | Description | Packet |
-| --- | --- | --- |
+| --- | --- |
 | Display the current frame on the NeoPixels | `0x01 0x01` |
 | Fill every pixel with medium gray | `0x07 0x04 0x00 0x80 0x80 0x80 0x01 0x01` |
 | Fill every third pixel with Red | `0x07 0x04 0x00 0xff 0x00 0x00 0x01 0x03` |
