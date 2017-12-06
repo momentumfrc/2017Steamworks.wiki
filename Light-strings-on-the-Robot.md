@@ -22,9 +22,18 @@ The first byte of the container is the number of bytes in the payload.  This val
 ### Payload
 The payload consists of a series of bytes that specify a paint/display command and data.  Each command is a set length and thus can be validated by the command processor.  Invalid commands (command out of range or payload size mismatch) should be rejected without further processing.
 
-| Command byte | Data Bytes | Description |
-| --- | --- | ---|
+| Command Byte | Data Bytes | Description |
+| --- | --- | --- |
 | 0x01 | \<empty\> | Display frame on NeoPixels. |
 | 0x02 | Pixel address ; RGB value | Set single pixel color at pixel address. |
 | 0x03 | Start address ; RGB value ; Length | Set "Length" pixels starting at "Start address". |
 | 0x04 | Start address ; RGB value ; Length ; Stride | Set "Length" pixels starting at "Start address", repeat pattern every "Stride" pixels until the end of the strip.<br>Stride of 0 will write the pattern once and stop without repeating. |
+
+### Example Packets
+Here are some example packets.  These can be written from the RoboRIO using writeBulk().
+
+| Description | Packet |
+| --- | --- | --- |
+| Display the current frame on the NeoPixels | `0x01 0x01` |
+| Fill every pixel with medium gray | `0x07 0x04 0x00 0x80 0x80 0x80 0x01 0x01` |
+| Fill every third pixel with Red | `0x07 0x04 0x00 0xff 0x00 0x00 0x01 0x03` |
