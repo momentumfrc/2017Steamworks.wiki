@@ -27,4 +27,4 @@ The payload consists of a series of bytes that specify a paint/display command a
 | 0x01 | \<empty\> | Display frame on NeoPixels. |
 | 0x02 | Pixel address ; RGB value | Set single pixel color at pixel address. |
 | 0x03 | Start address ; RGB value ; Length | Set "Length" pixels starting at "Start address". |
-| 0x04 | Start address ; RGB value ; Length ; Stride | Set "Length" pixels starting at "Start address", repeat pattern every "Stride" pixels. |
+| 0x04 | Start address ; RGB value ; Length ; Stride | Set "Length" pixels starting at "Start address", repeat pattern every "Stride" pixels until the end of the strip. |
